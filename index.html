@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Maria Silva | 21 Anos</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ABERTURA DO CONVITE -->
+    <div id="envelopeScreen" class="envelope-screen">
+
+        <div class="envelope">
+            <div class="envelope-flap"></div>
+            <span class="corner-flower flower-left">🌸</span>
+<span class="corner-flower flower-right">🌷</span>
+            <div class="envelope-ribbon"></div>
+
+<div class="envelope-seal">
+    MS
+</div>
+
+            <div class="envelope-content">
+                <span class="envelope-flower">🌸</span>
+
+                <p>Um convite especial</p>
+
+                <h2>Maria Silva</h2>
+
+                <span class="envelope-age">21 Anos</span>
+
+                <button id="openInvitation" onclick="openEnvelope()">
+                    Abrir convite ♡
+                </button>
+            </div>
+        </div>
+
+        <p class="envelope-message">
+            Preparámos algo especial para ti...
+        </p>
+
+    </div>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="invitation" id="mainInvitation">
+
+        <section class="hero">
+
+            <p class="subtitle">ESTÁS CONVIDADO(A)!</p>
+
+            <h1>Maria Silva</h1>
+
+            <h2>21 Anos</h2>
+
+            <p class="message">
+                Uma nova idade, novos sonhos e muitas
+                razões para celebrar!
+            </p>
+
+            <div class="event-details">
+                <p>23 de Janeiro de 2027</p>
+                <p>15:00 Horas</p>
+                <p>Repinga Garden</p>
+            </div>
+
+            <!-- CONTAGEM DECRESCENTE -->
+            <div class="countdown">
+                <h3>Faltam apenas...</h3>
+
+                <div class="countdown-container">
+                    <div>
+                        <span id="days">00</span>
+                        <small>Dias</small>
+                    </div>
+
+                    <div>
+                        <span id="hours">00</span>
+                        <small>Horas</small>
+                    </div>
+
+                    <div>
+                        <span id="minutes">00</span>
+                        <small>Minutos</small>
+                    </div>
+
+                    <div>
+                        <span id="seconds">00</span>
+                        <small>Segundos</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONFIRMAÇÃO -->
+            <section class="confirmation">
+
+                <h3>Vamos celebrar juntos? ♡</h3>
+
+                <p>Confirma a tua presença!</p>
+
+                <input
+                    type="text"
+                    id="guestName"
+                    placeholder="O teu nome"
+                >
+
+                <input
+                    type="number"
+                    id="guestCount"
+                    placeholder="Número de convidados"
+                    min="1"
+                    value="1"
+                >
+
+                <button onclick="confirmPresence()">
+                    Confirmar presença ♡
+                </button>
+
+            </section>
+
+            <!-- LOCALIZAÇÃO -->
+            <section class="location">
+
+                <h3>Como chegar? ♡</h3>
+
+                <p>Estamos à tua espera no Repinga Garden!</p>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Centro+de+Manutencao+Fisica+Antonio+Repinga+Maputo+Mozambique"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-button"
+                >
+                    📍 Ver localização
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- MÚSICA -->
+    <audio id="birthdayMusic" loop>
+        <source src="assets/music/birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <button
+        id="musicButton"
+        class="music-button"
+        onclick="toggleMusic()"
+    >
+        ♫ Ligar música
+    </button>
+
+
+    <!-- FLORES -->
+    <div id="flowerContainer"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+

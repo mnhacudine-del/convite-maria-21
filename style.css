@@ -1,0 +1,401 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #f8f0ed;
+    color: #795b60;
+    min-height: 100vh;
+}
+
+.invitation {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.hero {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    padding: 65px 25px;
+    background: #fffaf8;
+    border: 1px solid #e8d4d0;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(121, 91, 96, 0.12);
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #b48a8d;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 65px);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 30px;
+    font-style: italic;
+    color: #b48a8d;
+    margin-bottom: 25px;
+}
+
+.message {
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.event-details {
+    border-top: 1px solid #e8d4d0;
+    padding-top: 25px;
+    line-height: 2.5;
+    font-size: 17px;
+}
+
+.countdown {
+    margin-top: 35px;
+}
+
+.countdown h3 {
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.countdown-container div {
+    background: #f3e4e1;
+    border-radius: 10px;
+    padding: 15px 12px;
+    min-width: 75px;
+}
+
+.countdown-container span {
+    display: block;
+    font-size: 28px;
+    color: #a8757e;
+}
+
+.countdown-container small {
+    font-size: 11px;
+    color: #795b60;
+}
+
+.confirmation {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.confirmation h3 {
+    font-size: 23px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.confirmation p {
+    margin-bottom: 20px;
+}
+
+.confirmation input {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 12px auto;
+    padding: 14px;
+    border: 1px solid #dfc5c2;
+    border-radius: 8px;
+    background: #fffaf8;
+    outline: none;
+    font-size: 15px;
+}
+
+.confirmation button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #b48a8d;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.confirmation button:hover {
+    background: #795b60;
+    transform: scale(1.04);
+}
+
+.location {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.location h3 {
+    font-size: 23px;
+    font-weight: normal;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.location p {
+    margin-bottom: 20px;
+}
+
+.map-button {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #b48a8d;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.map-button:hover {
+    background: #795b60;
+    transform: scale(1.04);
+}
+
+
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #b48a8d;
+    color: white;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.flower {
+    position: fixed;
+    top: -30px;
+    z-index: 999;
+    pointer-events: none;
+    animation: falling linear forwards;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.hero {
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================= */
+/* ABERTURA DO CONVITE */
+/* ============================= */
+
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: linear-gradient(135deg, #fcebed, #fff8f5, #f5dfe3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 230px;
+    background: #d9aeb4;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px rgba(100, 50, 60, 0.2);
+}
+
+.envelope-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 2;
+    padding: 15px;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 130px solid #bd8992;
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 3;
+}
+
+.envelope-flower {
+    font-size: 30px;
+}
+
+.envelope-content p {
+    color: #79545c;
+    margin: 8px 0;
+}
+
+.envelope-content h2 {
+    font-family: Georgia, serif;
+    color: #754c55;
+    margin: 5px;
+}
+
+.envelope-age {
+    color: #79545c;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.envelope-content button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    background: #a96f7a;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.envelope-content button:hover {
+    background: #80525d;
+    transform: scale(1.05);
+}
+
+.envelope-message {
+    color: #80525d;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.envelope-screen.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-screen.opening {
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 1.2s;
+}
+
+#mainInvitation {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease;
+}
+
+#mainInvitation.show-invitation {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* FITA DO ENVELOPE */
+
+.envelope-ribbon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 100%;
+    background: rgba(255, 239, 230, 0.55);
+    z-index: 1;
+}
+
+/* SELO COM INICIAIS */
+
+.envelope-seal {
+    position: absolute;
+    top: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #a96f7a;
+    color: #fff5f3;
+    border: 3px solid #e8c5c8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 4;
+    box-shadow: 0 3px 8px rgba(80, 40, 50, 0.2);
+}
+
+/* ANIMAÇÃO DO SELO */
+
+.envelope-screen.opening .envelope-seal {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+
+/* FLORES DECORATIVAS DO ENVELOPE */
+
+.corner-flower {
+    position: absolute;
+    font-size: 30px;
+    z-index: 5;
+    filter: drop-shadow(0 2px 3px rgba(80, 40, 50, 0.15));
+}
+
+.flower-left {
+    bottom: 12px;
+    left: 12px;
+    transform: rotate(-15deg);
+}
+
+.flower-right {
+    bottom: 12px;
+    right: 12px;
+    transform: rotate(15deg);
+}
